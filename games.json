@@ -1,5 +1,60 @@
 {
   "remoteCatalogUrl": "https://raw.githubusercontent.com/Hanoji-jp/nishiwada-games/main/games.json",
   "games": [
+    {
+      "id": "dopagaki-shindan",
+      "title": "ドパガキ",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "dopagaki-shindan-",
+      "color": "#E84393",
+      "description": "あなたはドパガキでしたか？\n私はおそらくもう手遅れでしょう"
+    },
+    {
+      "id": "dome-colony",
+      "title": "星開拓",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "dome-colony-",
+      "color": "#E5533D",
+      "description": "よくある町づくりのやつ"
+    },
+    {
+      "id": "penguin-escape",
+      "title": "エゴイストペンギン",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "penguin-escape-",
+      "color": "#18B6C9",
+      "description": "エゴイストになりたくて作りました。\n自分のためにうまくほかのペンギンを利用してください。"
+    },
+    {
+      "id": "uso-kaitou",
+      "title": "嘘つくゲーム",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "uso-kaitou-",
+      "color": "#A66BFF",
+      "description": "うそをつきたいなぁと思って作りました正直おもんないですアイデアあったらください"
+    },
+    {
+      "id": "fufu-toukou",
+      "title": "ティッシュふうふう",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "fufu-toukou-",
+      "color": "#3D8BE5",
+      "description": "皆さん昔ティッシュに息を吹いて遊んでませんでしたか?それです"
+    },
+    {
+      "id": "idle-mining",
+      "title": "ドパガキを殺す放置できない放置ゲー",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "idle-mining-",
+      "color": "#F2A93B",
+      "description": "放置ゲーを作ってたのに結果このゲームでマウスをクリックする日々が二日続きました"
+    },
+    {
+      "id": "hashire-melos",
+      "title": "メロスになれるゲーム",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "hashire-melos-",
+      "color": "#2BB673"
+    }
   ]
 }
