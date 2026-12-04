@@ -20,6 +20,12 @@ public sealed class GameEntry
     /// <summary>"owner/repo" 形式。公開リポジトリであること。</summary>
     public string Repo { get; set; } = "";
 
+    /// <summary>
+    /// 1 つのリポジトリに複数のゲームの Release を置くとき、このゲームのタグの頭に付く文字（例: "tankace-"）。
+    /// 指定すると、このゲームの最新版は「タグがこれで始まる Release のうち一番新しいもの」になる。
+    /// </summary>
+    public string? TagPrefix { get; set; }
+
     /// <summary>Release の添付ファイル名。{tag} がタグ名、* が任意の文字列に置き換わる。省略時は最初の .zip。</summary>
     public string? Asset { get; set; }
 

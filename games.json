@@ -1,14 +1,6 @@
 {
-  "remoteCatalogUrl": "https://raw.githubusercontent.com/Hanoji-jp/nishiwada-games-launcher/main/games.json",
+  "remoteCatalogUrl": "https://raw.githubusercontent.com/Hanoji-jp/nishiwada-games/main/games.json",
   "games": [
-    {
-      "id": "drift-project",
-      "title": "DRIFT PROJECT",
-      "repo": "Hanoji-jp/DRIFT-PROJECT",
-      "asset": "DriftProject_{tag}.zip",
-      "exe": "DRIFT PROJECT.exe",
-      "color": "#E5533D"
-    },
     {
       "id": "corelia",
       "title": "Corelia",

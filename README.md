@@ -12,45 +12,57 @@ GitHub Releases に上げたゲームを一覧から選んで、インストー�
 - 更新しても、zip に入っていないファイル（ゲームが自分で書いたセーブや設定）は消えずに残る
 - アンインストールするとフォルダごと消える（セーブも消える）
 
-## ゲームを追加する（作る人）
+## ゲームを上げる（作る人）
 
-### 1. Release の出し方
+ゲームはすべてこのリポジトリ（[Hanoji-jp/nishiwada-games](https://github.com/Hanoji-jp/nishiwada-games)）の
+Releases に上げる。ブラウザだけでできる。どのゲームの Release かは**タグの頭**で見分ける。
 
-- リポジトリは **公開（Public）** にする。非公開だとランチャーから落とせない
-- Release に **zip を 1 つ** 添付する。名前は毎回同じ形にする（例: `DriftProject_0.3.1.zip`）
-- zip の中に起動する exe が入っていればよい。フォルダに包まれていても自動で中を見る
+### 新しいバージョンを出す
 
-### 2. `games.json` に 1 行足す
+1. ゲームのフォルダを zip にする（右クリック →「圧縮先」→「ZIP ファイル」）。中に起動する exe が入っていればよい
+2. [Release の作成ページ](https://github.com/Hanoji-jp/nishiwada-games/releases/new) を開く
+3. 「Choose a tag」に **`ゲームのid-バージョン`** を打ち、「Create new tag」を押す（例: `mygame-v1.0`）
+4. タイトル（例: `My Game v1.0`）と、更新内容を書く。更新内容はランチャーにそのまま出る
+5. zip をドラッグして、アップロードが終わるまで待つ（1 ファイル 2GB まで）
+6. 「Set as a pre-release」には**チェックを入れない**。「Publish release」を押す
 
-リポジトリ直下の [`games.json`](games.json) を GitHub 上で編集してコミットするだけでよい。
+これで、全員のランチャーに「更新する」が出る。
+
+- タグは毎回 `mygame-` で始める。頭が違うと別のゲームの扱いになる
+- 「pre-release」や「Draft」のままだとランチャーには出ない
+
+### 新しいゲームを足す（最初の 1 回だけ）
+
+リポジトリ直下の [`games.json`](games.json) を GitHub 上で編集して、`games` に 1 つ足す。
 ランチャーは起動時と「再読み込み」でこのファイルを読みに来るので、**exe を配り直す必要はない**
 （GitHub 側のキャッシュで反映まで数分かかることがある）。
 
 ```json
 {
-  "id": "drift-project",
-  "title": "DRIFT PROJECT",
-  "repo": "Hanoji-jp/DRIFT-PROJECT",
-  "asset": "DriftProject_{tag}.zip",
-  "exe": "DRIFT PROJECT.exe",
-  "color": "#E5533D",
-  "description": "ゲームの説明（任意）",
-  "image": "https://.../header.png"
+  "id": "mygame",
+  "title": "My Game",
+  "repo": "Hanoji-jp/nishiwada-games",
+  "tagPrefix": "mygame-",
+  "description": "ゲームの説明（任意）"
 }
 ```
 
+前のゲームとのあいだに `,` を忘れないこと。
+
 | 項目 | 必須 | 内容 |
 |---|---|---|
-| `id` | ○ | インストール先のフォルダ名。英数字と `. _ -` だけ |
+| `id` | ○ | インストール先のフォルダ名。英数字と `. _ -` だけ。ほかのゲームと重ねない |
 | `title` | ○ | 表示名 |
-| `repo` | ○ | `owner/repo` |
-| `asset` | | 添付ファイル名。`{tag}` がタグ名、`*` が任意の文字列になる。省略すると最初の zip |
+| `repo` | ○ | Release を置くリポジトリ。ふつうは `Hanoji-jp/nishiwada-games` |
+| `tagPrefix` | | このゲームのタグの頭（例: `mygame-`）。1 つのリポジトリに何本も置くときは必須 |
+| `asset` | | 添付ファイル名。`{tag}` がタグ名、`*` が任意の文字列になる。省略すると zip |
 | `exe` | | 起動する exe（ファイル名か zip 内の相対パス）。省略すると自動で探す |
-| `color` | | テーマ色 |
-| `description` / `image` | | 説明文とヘッダー画像 |
+| `color` | | テーマ色（`#RRGGBB`） |
+| `description` / `image` | | 説明文とヘッダー画像の URL |
 
-`asset` に `{tag}` を入れておくと、GitHub API の回数制限（1 時間 60 回）に引っかかったときも
-API を使わない方法で最新版を落とせる。
+ゲームごとに別の公開リポジトリを使ってもよい。そのときは `repo` をそのリポジトリにして `tagPrefix` は書かない。
+
+GitHub API の回数制限（1 時間 60 回）に当たっても、前回の情報か、API を使わない方法で最新版を落とせる。
 
 ### ゲーム一覧の読み込み順
 

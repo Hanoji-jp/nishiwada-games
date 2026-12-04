@@ -39,7 +39,7 @@ public sealed class GameViewModel : ObservableObject
         CancelCommand = new RelayCommand(() => _cts?.Cancel(), () => IsBusy);
         OpenFolderCommand = new RelayCommand(OpenFolder, () => IsInstalled);
         UninstallCommand = new RelayCommand(Uninstall, () => IsInstalled && !IsBusy && !IsRunning);
-        OpenReleasesCommand = new RelayCommand(() => OpenUrl($"https://github.com/{Entry.Repo}/releases"));
+        OpenReleasesCommand = new RelayCommand(() => OpenUrl(ReleasesUrl));
     }
 
     public GameEntry Entry { get; }
@@ -83,9 +83,9 @@ public sealed class GameViewModel : ObservableObject
     public bool HasUpdate =>
         _installed is not null && _release is not null && !string.Equals(_installed.Tag, _release.Tag, StringComparison.Ordinal);
 
-    public string InstalledVersionText => _installed?.Tag ?? "—";
+    public string InstalledVersionText => _installed is null ? "—" : VersionOf(_installed.Tag);
 
-    public string LatestVersionText => _release?.Tag ?? (_isChecking ? "確認中…" : "—");
+    public string LatestVersionText => _release is not null ? VersionOf(_release.Tag) : _isChecking ? "確認中…" : "—";
 
     public string PublishedText => _release?.PublishedAt is { } d ? d.ToLocalTime().ToString("yyyy/MM/dd") + " 公開" : "";
 
@@ -103,8 +103,8 @@ public sealed class GameViewModel : ObservableObject
     public string StatusText =>
         _isRunning ? "プレイ中"
         : _isBusy ? "インストール中…"
-        : HasUpdate ? $"更新あり  {_installed!.Tag} → {_release!.Tag}"
-        : _installed is not null ? $"インストール済み  {_installed.Tag}"
+        : HasUpdate ? $"更新あり  {VersionOf(_installed!.Tag)} → {VersionOf(_release!.Tag)}"
+        : _installed is not null ? $"インストール済み  {VersionOf(_installed.Tag)}"
         : _isChecking ? "確認中…"
         : _releaseError is not null ? "情報を取得できません"
         : "未インストール";
@@ -214,8 +214,8 @@ public sealed class GameViewModel : ObservableObject
         {
             _installed = await _ctx.Install.InstallAsync(Entry, _release, progress, _cts.Token);
             _ctx.SetStatus(wasUpdate
-                ? $"{Title} を {_installed.Tag} に更新しました"
-                : $"{Title} {_installed.Tag} をインストールしました");
+                ? $"{Title} を {VersionOf(_installed.Tag)} に更新しました"
+                : $"{Title} {VersionOf(_installed.Tag)} をインストールしました");
         }
         catch (OperationCanceledException)
         {
@@ -316,6 +316,18 @@ public sealed class GameViewModel : ObservableObject
         }
         NotifyAll();
     }
+
+    /// <summary>画面に出すバージョン。タグの頭の TagPrefix（"tankace-" など）は省く。</summary>
+    private string VersionOf(string tag) =>
+        Entry.TagPrefix is { Length: > 0 } p && tag.Length > p.Length && tag.StartsWith(p, StringComparison.OrdinalIgnoreCase)
+            ? tag[p.Length..]
+            : tag;
+
+    /// <summary>1 つのリポジトリに複数のゲームがあるときは、このゲームの Release だけに絞って開く。</summary>
+    private string ReleasesUrl =>
+        Entry.TagPrefix is { Length: > 0 } p
+            ? $"https://github.com/{Entry.Repo}/releases?q={Uri.EscapeDataString(p)}&expanded=true"
+            : $"https://github.com/{Entry.Repo}/releases";
 
     private static void OpenUrl(string url) =>
         Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
