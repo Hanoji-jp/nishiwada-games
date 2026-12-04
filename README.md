@@ -4,7 +4,7 @@ GitHub Releases に上げたゲームを一覧から選んで、インストー�
 
 ## 使い方（遊ぶ人）
 
-1. `NishiwadaLauncher.exe` を起動する（インストール不要、.NET も不要）
+1. [ダウンロード用リポジトリ](https://github.com/Hanoji-jp/nishiwada-games-launcher) から `NishiwadaLauncher.exe` を落として起動する（インストール不要、.NET も不要）
 2. 左の一覧からゲームを選んで「インストール」
 3. 「プレイ」で起動。新しい Release が出ていると一覧にオレンジの点が付き、ボタンが「更新する」になる
 
@@ -89,4 +89,20 @@ dotnet build NishiwadaLauncher
 dotnet publish NishiwadaLauncher -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
 ```
 
-`publish\NishiwadaLauncher.exe` を配ればよい。
+### ランチャーを配り直す
+
+配布用の exe は、別のリポジトリ [Hanoji-jp/nishiwada-games-launcher](https://github.com/Hanoji-jp/nishiwada-games-launcher) に置いている。
+手元では `download\` フォルダがそのリポジトリ（このリポジトリには含めない）。
+
+1. `NishiwadaLauncher.csproj` の `Version` を上げる
+2. 上の `dotnet publish` を実行する
+3. exe を差し替えて push する
+
+```powershell
+Copy-Item publish\NishiwadaLauncher.exe download\
+git -C download commit -am "Nishiwada Games Launcher v0.x.x"
+git -C download push
+```
+
+ダウンロードのリンク（`.../raw/main/NishiwadaLauncher.exe`）は変わらない。
+ゲームが増えるだけなら、ランチャーを配り直す必要はない。
