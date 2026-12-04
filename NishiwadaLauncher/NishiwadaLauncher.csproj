@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>NishiwadaLauncher</AssemblyName>
+    <RootNamespace>NishiwadaLauncher</RootNamespace>
+    <Product>Nishiwada Games Launcher</Product>
+    <Version>0.1.0</Version>
+    <SatelliteResourceLanguages>ja</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WPF では ImplicitUsings に含まれないため -->
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 既定のゲーム一覧（リポジトリ直下の games.json）。remoteCatalogUrl が取れないときに使う -->
+    <EmbeddedResource Include="..\games.json" LogicalName="games.json" Link="games.json" />
+  </ItemGroup>
+
+</Project>

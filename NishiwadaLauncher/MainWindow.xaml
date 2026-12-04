@@ -1,0 +1,217 @@
+<Window x:Class="NishiwadaLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nishiwada Games" Width="1040" Height="660" MinWidth="820" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
+        FontFamily="Yu Gothic UI" FontSize="14"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== 左: ゲーム一覧 ===== -->
+        <Border Background="{StaticResource SidebarBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="22,24,22,16">
+                    <TextBlock Text="NISHIWADA GAMES" FontSize="12" FontWeight="Bold" Foreground="{StaticResource SubtleBrush}" />
+                    <TextBlock Text="ゲームを選んで遊ぼう" FontSize="20" FontWeight="SemiBold" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="16,12">
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="再読み込み"
+                                Command="{Binding RefreshCommand}" Height="30" Padding="12,0" FontSize="12" Margin="10,0,0,0"
+                                ToolTip="ゲーム一覧と最新版を確認し直します" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Status}" Foreground="{StaticResource SubtleBrush}" FontSize="12" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding VersionText}" Foreground="#5C6370" FontSize="11" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <ListBox ItemsSource="{Binding Games}" SelectedItem="{Binding Selected}"
+                         ItemContainerStyle="{StaticResource GameListItem}"
+                         Background="Transparent" BorderThickness="0" Padding="12,0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="42" Height="42" CornerRadius="9" Background="{Binding AccentBrush}">
+                                    <TextBlock Text="{Binding Initial}" FontSize="18" FontWeight="Bold" Foreground="White"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding StatusText}" FontSize="12" Foreground="{StaticResource SubtleBrush}"
+                                               TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Ellipse Grid.Column="2" Width="8" Height="8" Margin="8,0,2,0" Fill="{StaticResource UpdateBrush}"
+                                         Visibility="{Binding HasUpdate, Converter={StaticResource BoolToVis}}" ToolTip="更新があります" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== 右: 選んだゲーム ===== -->
+        <Grid Grid.Column="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                        Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="ゲームがまだありません" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="games.json にゲームを追加して「再読み込み」を押してください" Foreground="{StaticResource SubtleBrush}"
+                           Margin="0,8,0,0" HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <ScrollViewer DataContext="{Binding Selected}" VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding DataContext.HasSelection, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+
+                    <!-- ヘッダー -->
+                    <Grid Height="230">
+                        <Border Background="{Binding HeroBrush}" />
+                        <Image Source="{Binding Image, TargetNullValue={x:Null}}" Stretch="UniformToFill"
+                               Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}" />
+                        <Border>
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#000F1115" Offset="0.25" />
+                                    <GradientStop Color="#E60F1115" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+                        <StackPanel VerticalAlignment="Bottom" Margin="40,0,40,22">
+                            <TextBlock Text="{Binding RepoText}" Foreground="#B3FFFFFF" FontSize="12" />
+                            <TextBlock Text="{Binding Title}" FontSize="40" FontWeight="Bold" Foreground="White"
+                                       TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Margin="40,24,40,40">
+
+                        <!-- 操作ボタン -->
+                        <WrapPanel>
+                            <Button Style="{StaticResource PrimaryButton}" Background="{Binding AccentBrush}"
+                                    Content="{Binding PrimaryText}" Command="{Binding PrimaryCommand}"
+                                    MinWidth="190" Height="50" FontSize="17" Margin="0,0,12,8" />
+                            <Button Style="{StaticResource GhostButton}" Content="今のバージョンで遊ぶ" Command="{Binding PlayCommand}"
+                                    Height="50" Margin="0,0,12,8"
+                                    Visibility="{Binding ShowPlayAnyway, Converter={StaticResource BoolToVis}}" />
+                            <Button Style="{StaticResource GhostButton}" Content="フォルダを開く" Command="{Binding OpenFolderCommand}"
+                                    Height="50" Margin="0,0,12,8"
+                                    Visibility="{Binding ShowInstalledActions, Converter={StaticResource BoolToVis}}" />
+                            <Button Style="{StaticResource GhostButton}" Content="アンインストール" Command="{Binding UninstallCommand}"
+                                    Height="50" Margin="0,0,12,8"
+                                    Visibility="{Binding ShowInstalledActions, Converter={StaticResource BoolToVis}}" />
+                        </WrapPanel>
+
+                        <!-- 進捗 -->
+                        <Border Background="{StaticResource CardBrush}" CornerRadius="10" Padding="18,14" Margin="0,12,0,0"
+                                Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Content="キャンセル"
+                                            Command="{Binding CancelCommand}" Height="30" Padding="12,0" FontSize="12" />
+                                    <TextBlock Text="{Binding ProgressText}" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <ProgressBar Style="{StaticResource ThinProgress}" Margin="0,12,0,0"
+                                             Value="{Binding Progress, Mode=OneWay}"
+                                             IsIndeterminate="{Binding ProgressIndeterminate, Mode=OneWay}"
+                                             Foreground="{Binding AccentBrush}" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- エラー / お知らせ -->
+                        <Border Background="#2A1A1E" BorderBrush="#5C2B33" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,12,0,0"
+                                Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{Binding ReleaseError}" TextWrapping="Wrap" Foreground="#F3A6B0" />
+                        </Border>
+                        <Border Background="#241F14" BorderBrush="#4F4220" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,12,0,0"
+                                Visibility="{Binding HasNotice, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" Foreground="#F2CD8A" />
+                        </Border>
+
+                        <!-- バージョン情報 -->
+                        <Border Background="{StaticResource CardBrush}" CornerRadius="10" Padding="20,16" Margin="0,16,0,0">
+                            <UniformGrid Columns="3">
+                                <StackPanel>
+                                    <TextBlock Text="インストール済み" FontSize="12" Foreground="{StaticResource SubtleBrush}" />
+                                    <TextBlock Text="{Binding InstalledVersionText}" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="最新版" FontSize="12" Foreground="{StaticResource SubtleBrush}" />
+                                    <TextBlock Text="{Binding LatestVersionText}" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                    <TextBlock Text="{Binding PublishedText}" FontSize="11" Foreground="{StaticResource SubtleBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="ダウンロードサイズ" FontSize="12" Foreground="{StaticResource SubtleBrush}" />
+                                    <TextBlock Text="{Binding SizeText}" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </UniformGrid>
+                        </Border>
+
+                        <!-- 説明 -->
+                        <TextBlock Text="{Binding Description}" TextWrapping="Wrap" LineHeight="22" Margin="0,20,0,0"
+                                   Visibility="{Binding HasDescription, Converter={StaticResource BoolToVis}}" />
+
+                        <!-- 更新内容 -->
+                        <DockPanel Margin="0,26,0,0">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="GitHub で Release を見る"
+                                    Command="{Binding OpenReleasesCommand}" VerticalAlignment="Center" FontSize="12" />
+                            <TextBlock Text="更新内容" FontSize="16" FontWeight="SemiBold" />
+                        </DockPanel>
+                        <Border Background="{StaticResource CardBrush}" CornerRadius="10" Padding="20,10,20,14" Margin="0,10,0,0"
+                                Visibility="{Binding HasReleaseNotes, Converter={StaticResource BoolToVis}}">
+                            <ItemsControl ItemsSource="{Binding ReleaseNotes}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid x:Name="Row" Margin="0,4,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock x:Name="Dot" Text="•" Foreground="{StaticResource SubtleBrush}" Margin="2,0,10,0" Visibility="Collapsed" />
+                                            <TextBlock x:Name="Line" Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" LineHeight="21" Foreground="#C5CAD3" />
+                                        </Grid>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Kind}" Value="Heading">
+                                                <Setter TargetName="Line" Property="FontWeight" Value="SemiBold" />
+                                                <Setter TargetName="Line" Property="Foreground" Value="{StaticResource TextBrush}" />
+                                                <Setter TargetName="Line" Property="FontSize" Value="15" />
+                                                <Setter TargetName="Row" Property="Margin" Value="0,10,0,2" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Kind}" Value="Bullet">
+                                                <Setter TargetName="Dot" Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                        <TextBlock Text="更新内容は書かれていません" Foreground="{StaticResource SubtleBrush}" Margin="0,10,0,0" FontSize="13">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding HasReleaseNotes}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>
