@@ -1,19 +1,5 @@
 {
   "remoteCatalogUrl": "https://raw.githubusercontent.com/Hanoji-jp/nishiwada-games/main/games.json",
   "games": [
-    {
-      "id": "corelia",
-      "title": "Corelia",
-      "repo": "Hanoji-jp/Corelia",
-      "asset": "Corelia_{tag}.zip",
-      "color": "#3D8BE5"
-    },
-    {
-      "id": "2-5ddddxxxxmare",
-      "title": "2.5ddddxxxxmare",
-      "repo": "Hanoji-jp/2.5ddddxxxxmare",
-      "asset": "Corelia_{tag}.zip",
-      "color": "#2BB673"
-    }
   ]
 }

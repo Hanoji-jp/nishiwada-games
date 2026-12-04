@@ -68,7 +68,7 @@
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
                         Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}">
                 <TextBlock Text="ゲームがまだありません" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
-                <TextBlock Text="games.json にゲームを追加して「再読み込み」を押してください" Foreground="{StaticResource SubtleBrush}"
+                <TextBlock Text="ゲームが公開されると、ここに出てきます" Foreground="{StaticResource SubtleBrush}"
                            Margin="0,8,0,0" HorizontalAlignment="Center" />
             </StackPanel>
 

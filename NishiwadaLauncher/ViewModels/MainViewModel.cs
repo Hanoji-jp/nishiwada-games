@@ -72,7 +72,8 @@ public sealed class MainViewModel : ObservableObject
 
             var updates = Games.Count(g => g.HasUpdate);
             var errors = Games.Count(g => g.HasError);
-            Status = errors > 0 ? $"{errors} 本のゲームの情報を取得できませんでした"
+            Status = Games.Count == 0 ? ""
+                : errors > 0 ? $"{errors} 本のゲームの情報を取得できませんでした"
                 : updates > 0 ? $"{updates} 本のゲームに更新があります"
                 : $"{Games.Count} 本のゲームを確認しました";
         }
