@@ -2,6 +2,13 @@
   "remoteCatalogUrl": "https://raw.githubusercontent.com/Hanoji-jp/nishiwada-games/main/games.json",
   "games": [
     {
+      "id": "jibun-migaki",
+      "title": "自分磨き",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "jibun-migaki-",
+      "color": "#C79A1B"
+    },
+    {
       "id": "dopagaki-shindan",
       "title": "ドパガキ",
       "repo": "Hanoji-jp/nishiwada-games",
