@@ -2,6 +2,14 @@
   "remoteCatalogUrl": "https://raw.githubusercontent.com/Hanoji-jp/nishiwada-games/main/games.json",
   "games": [
     {
+      "id": "kento-kasaneru",
+      "title": "検討に検討を重ねる",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "kento-kasaneru-",
+      "color": "#6B7F99",
+      "description": "検討し終えました"
+    },
+    {
       "id": "jibun-migaki",
       "title": "自分磨き",
       "repo": "Hanoji-jp/nishiwada-games",
