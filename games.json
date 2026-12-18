@@ -2,6 +2,14 @@
   "remoteCatalogUrl": "https://raw.githubusercontent.com/Hanoji-jp/nishiwada-games/main/games.json",
   "games": [
     {
+      "id": "karikari-age",
+      "title": "カリカリしてる人をカリカリに揚げる",
+      "repo": "Hanoji-jp/nishiwada-games",
+      "tagPrefix": "karikari-age-",
+      "color": "#C0662B",
+      "description": "まぁまぁそうカリカリすんなよw"
+    },
+    {
       "id": "kento-kasaneru",
       "title": "検討に検討を重ねる",
       "repo": "Hanoji-jp/nishiwada-games",
